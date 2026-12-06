@@ -31,7 +31,7 @@ extensions/currency-widgets/
 3. `npx shopify theme check --path extensions/currency-widgets` (should report no offenses).
 4. `npx shopify app dev` to try the blocks on the development store, then `npx shopify app deploy` to release a version.
 5. Set the app's secrets on the site Worker: `wrangler secret put SHOPIFY_API_KEY` (client ID) and `wrangler secret put SHOPIFY_API_SECRET` (client secret), both from the Partner Dashboard.
-6. In the Partner Dashboard, open the app → **Distribution** → **Shopify App Store** and fill in the listing (icon 1200×1200, 3 to 6 screenshots at 1600×900, a demo screencast, privacy policy URL `https://allratestoday.com/privacy`), then submit for review.
+6. In the Partner Dashboard, open the app → **Distribution** → **Shopify App Store** and fill in the listing (icon 1200×1200, 3 to 6 screenshots at 1600×900, a demo screencast, privacy policy URL `https://allratestoday.com/privacy-policy/`), then submit for review.
 
 ### Run your own copy
 

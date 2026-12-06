@@ -1,0 +1,63 @@
+{%- liquid
+  assign amount = block.settings.amount
+  if block.settings.use_product_price and product
+    assign amount = product.selected_or_first_available_variant.price | divided_by: 100.0
+  endif
+  assign target = block.settings.target | upcase | strip | escape
+-%}
+<div
+  class="art-currency-widget"
+  data-base="{{ cart.currency.iso_code }}"
+  data-target="{{ target }}"
+  data-amount="{{ amount }}"
+  data-theme="{{ block.settings.theme }}"
+  {{ block.shopify_attributes }}
+></div>
+<script>
+  if (!window.__artccEditorHook) {
+    window.__artccEditorHook = true;
+    document.addEventListener('shopify:section:load', function () {
+      if (window.AllRatesTodayWidget) window.AllRatesTodayWidget.init();
+      if (window.AllRatesTodayOfficialRates) window.AllRatesTodayOfficialRates.init();
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Currency converter",
+  "target": "section",
+  "javascript": "widget.js",
+  "settings": [
+    {
+      "type": "text",
+      "id": "target",
+      "label": "Convert to",
+      "default": "EUR",
+      "info": "A three-letter currency code, such as EUR, GBP or JPY. Converts from your store currency."
+    },
+    {
+      "type": "checkbox",
+      "id": "use_product_price",
+      "label": "Start with the product's price",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "amount",
+      "label": "Starting amount on other pages",
+      "default": 100
+    },
+    {
+      "type": "select",
+      "id": "theme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "dark", "label": "Dark" }
+      ],
+      "default": "light"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+{%- liquid
+  assign bank = block.settings.bank | downcase | strip | escape
+  assign source = block.settings.source | upcase | strip | escape
+  assign target = block.settings.target | upcase | strip | escape
+-%}
+<div
+  class="art-official-rate"
+  data-bank="{{ bank }}"
+  data-source="{{ source }}"
+  data-target="{{ target }}"
+  data-theme="{{ block.settings.theme }}"
+  {{ block.shopify_attributes }}
+></div>
+<script>
+  if (!window.__artccEditorHook) {
+    window.__artccEditorHook = true;
+    document.addEventListener('shopify:section:load', function () {
+      if (window.AllRatesTodayWidget) window.AllRatesTodayWidget.init();
+      if (window.AllRatesTodayOfficialRates) window.AllRatesTodayOfficialRates.init();
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Official exchange rate",
+  "target": "section",
+  "javascript": "official-rates.js",
+  "settings": [
+    {
+      "type": "text",
+      "id": "bank",
+      "label": "Central bank",
+      "default": "ecb",
+      "info": "Publisher code, such as ecb (European Central Bank), boc (Bank of Canada) or rba (Reserve Bank of Australia). Full list: allratestoday.com/central-bank-rates-api/institutions/"
+    },
+    {
+      "type": "text",
+      "id": "source",
+      "label": "From currency",
+      "default": "EUR"
+    },
+    {
+      "type": "text",
+      "id": "target",
+      "label": "To currency",
+      "default": "USD"
+    },
+    {
+      "type": "select",
+      "id": "theme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "dark", "label": "Dark" }
+      ],
+      "default": "light"
+    }
+  ]
+}
+{% endschema %}

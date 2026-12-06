@@ -1,0 +1,13 @@
+{
+  "name": "allratestoday-shopify",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "shopify app dev",
+    "deploy": "shopify app deploy",
+    "config:link": "shopify app config link"
+  },
+  "devDependencies": {
+    "@shopify/cli": "^3.70.0"
+  }
+}

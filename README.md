@@ -5,7 +5,9 @@ A free Shopify app with two theme app blocks:
 - **Currency converter**: an amount, from and to currencies and a swap button. On a product page it starts with the product's price in the store currency.
 - **Official exchange rate**: one currency pair exactly as a central bank published it, with the publication date. For example, the European Central Bank's EUR/USD reference rate.
 
-Rates come from [AllRatesToday](https://allratestoday.com). The blocks fetch them in the shopper's browser. The app has no backend, requests no access scopes and stores no data. Each widget shows an "Exchange rates by AllRatesToday" link.
+Rates come from [AllRatesToday](https://allratestoday.com). The blocks fetch them in the shopper's browser. The app requests no access scopes and stores no data. Each widget shows an "Exchange rates by AllRatesToday" link.
+
+The app home (the page merchants see in the Shopify admin) is served by allratestoday.com: `/api/shopify/app` renders an embedded page with App Bridge and setup links that open the theme editor with a block added; `/api/shopify/session` verifies the App Bridge ID token, does a token exchange and reads the shop's name and currencies (nothing stored); `/api/shopify/webhooks` verifies and acknowledges the compliance webhooks.
 
 ## Layout
 
@@ -28,9 +30,12 @@ extensions/currency-widgets/
 2. In this folder: `npm install`, then `npx shopify app config link` and choose **Create a new app**. This fills in `client_id`.
 3. `npx shopify theme check --path extensions/currency-widgets` (should report no offenses).
 4. `npx shopify app dev` to try the blocks on the development store, then `npx shopify app deploy` to release a version.
-5. In the Partner Dashboard, open the app → **Distribution** → **Custom distribution**, and generate an install link for each store.
+5. Set the app's secrets on the site Worker: `wrangler secret put SHOPIFY_API_KEY` (client ID) and `wrangler secret put SHOPIFY_API_SECRET` (client secret), both from the Partner Dashboard.
+6. In the Partner Dashboard, open the app → **Distribution** → **Shopify App Store** and fill in the listing (icon 1200×1200, 3 to 6 screenshots at 1600×900, a demo screencast, privacy policy URL `https://allratestoday.com/privacy`), then submit for review.
 
-Extension-only apps can only use **custom distribution**: an install link per store, not a public App Store listing. A public listing needs a regular app that uses Shopify's APIs (App Store requirement 2.2.1), with an embedded admin page (App Bridge), OAuth on install and in-app setup instructions.
+### Run your own copy
+
+Developers can deploy this app to their own store without our listing: run `shopify app config link` → **Create a new app**, point `application_url` at your own host (or remove the app home and keep only the extension), then `shopify app deploy` and install it with **Custom distribution**.
 
 ## Merchant setup
 

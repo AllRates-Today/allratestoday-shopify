@@ -1,18 +1,30 @@
-# Created with: shopify app init  →  "Build an extension-only app"
 # Run `shopify app config link` once to fill in client_id from your Partner Dashboard.
 client_id = ""
 name = "AllRatesToday Currency Converter"
-application_url = "https://allratestoday.com/shopify/"
-embedded = false
+application_url = "https://allratestoday.com/api/shopify/app"
+embedded = true
 
 [access_scopes]
+# No scopes: the app only reads the shop's name and currency, which needs none.
 scopes = ""
+use_legacy_install_flow = false
 
 [auth]
-redirect_urls = ["https://allratestoday.com/shopify/"]
+redirect_urls = ["https://allratestoday.com/api/shopify/app"]
 
 [webhooks]
-api_version = "2025-10"
+api_version = "2026-07"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  uri = "https://allratestoday.com/api/shopify/webhooks"
+
+  [[webhooks.subscriptions]]
+  topics = ["app/uninstalled"]
+  uri = "https://allratestoday.com/api/shopify/webhooks"
+
+[pos]
+embedded = false
 
 [build]
 include_config_on_deploy = true

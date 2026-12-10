@@ -3,12 +3,14 @@
   assign source = block.settings.source | upcase | strip | escape
   assign target = block.settings.target | upcase | strip | escape
 -%}
+{%- comment -%} Inline display: Dawn-based themes hide div:empty, which matches a shadow-DOM host. {%- endcomment -%}
 <div
   class="art-official-rate"
   data-bank="{{ bank }}"
   data-source="{{ source }}"
   data-target="{{ target }}"
   data-theme="{{ block.settings.theme }}"
+  style="display: block"
   {{ block.shopify_attributes }}
 ></div>
 <script>

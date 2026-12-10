@@ -1,6 +1,5 @@
-# Run `shopify app config link` once to fill in client_id from your Partner Dashboard.
-client_id = ""
-name = "AllRatesToday Currency Converter"
+client_id = "0a8a218570b01815a82d536a08768442"
+name = "AllRatesToday Currency Rates"
 application_url = "https://allratestoday.com/api/shopify/app"
 embedded = true
 
@@ -26,5 +25,6 @@ api_version = "2026-07"
 [pos]
 embedded = false
 
-[build]
-include_config_on_deploy = true
+[legal_compliance]
+buyer_privacy_policy_url = "https://allratestoday.com/privacy-policy/"
+buyer_terms_of_service_url = "https://allratestoday.com/terms/"

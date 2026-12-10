@@ -5,12 +5,14 @@
   endif
   assign target = block.settings.target | upcase | strip | escape
 -%}
+{%- comment -%} Inline display: Dawn-based themes hide div:empty, which matches a shadow-DOM host. {%- endcomment -%}
 <div
   class="art-currency-widget"
   data-base="{{ cart.currency.iso_code }}"
   data-target="{{ target }}"
   data-amount="{{ amount }}"
   data-theme="{{ block.settings.theme }}"
+  style="display: block"
   {{ block.shopify_attributes }}
 ></div>
 <script>

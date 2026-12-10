@@ -1,4 +1,4 @@
-# AllRatesToday Currency Converter for Shopify
+# AllRatesToday Currency Rates for Shopify
 
 A free Shopify app with two theme app blocks:
 
@@ -22,7 +22,7 @@ extensions/currency-widgets/
   locales/en.default.json
 ```
 
-`assets/*.js` are minified copies of the site's scripts, so they stay under Shopify's 10 KB limit for app-block JavaScript. When `public/widget.js` or `public/official-rates.js` changes on the site, minify it again (`npx terser <file> --compress --mangle -o assets/<file>`) and redeploy.
+`assets/*.js` are minified copies of the site's scripts, so they stay under Shopify's 10 KB limit for app-block JavaScript. When `public/widget.js` or `public/official-rates.js` changes on the site, minify it again (`npx terser <file> --compress --mangle -o assets/<file>`) and redeploy. Then replace the `API_BASE` detection at the top of the copy with the constant `"https://allratestoday.com"`: Shopify serves these files from its own CDN, so detecting the API host from the script URL sends every request to Shopify.
 
 ## Deploy (once, by the owner)
 

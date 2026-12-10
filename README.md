@@ -22,7 +22,7 @@ extensions/currency-widgets/
   locales/en.default.json
 ```
 
-`assets/*.js` are minified copies of the site's scripts, so they stay under Shopify's 10 KB limit for app-block JavaScript. When `public/widget.js` or `public/official-rates.js` changes on the site, minify it again (`npx terser <file> --compress --mangle -o assets/<file>`) and redeploy. Then replace the `API_BASE` detection at the top of the copy with the constant `"https://allratestoday.com"`: Shopify serves these files from its own CDN, so detecting the API host from the script URL sends every request to Shopify.
+`assets/*.js` are minified copies of the site's scripts, so they stay under Shopify's 10 KB limit for app-block JavaScript. When `public/widget.js` or `public/official-rates.js` changes on the site, minify it again (`npx terser <file> --compress --mangle -o assets/<file>`) and redeploy. Then replace the `API_BASE` detection at the top of the copy with the constant `"https://allratestoday.com"`: Shopify serves these files from its own CDN, so detecting the API host from the script URL sends every request to Shopify. Also convert `rem` sizes to `px` (1rem = 16px), because many themes set a smaller root font size.
 
 ## Deploy (once, by the owner)
 
